@@ -1,38 +1,20 @@
 # Algoritmo Genético - Tarea 1: Generación y Evaluación de Población
 
 **Autor:** Escamilla Lazcano Saúl
+**Grupo:** 5BV1
+
+[![Python](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
+[![Libraries](https://img.shields.io/badge/Librerías-Stdlib%20(math,%20random)-green.svg)](https://docs.python.org/3/)
 
 ## 🎯 Descripción del Proyecto
 
-Este script de Python implementa la **primera fase de un Algoritmo Genético (AG)**: la generación de una población inicial y su evaluación. El objetivo es establecer la base para un AG completo, demostrando los siguientes pasos:
+Este script de Python implementa la **primera fase de un Algoritmo Genético (AG)**: la generación de una población inicial y su evaluación. Fue desarrollado como parte de la Tarea 1 y demuestra los siguientes pasos fundamentales:
 
-1.  Cálculo de la longitud de bits necesaria para cada variable (cromosoma).
-2.  Generación de una población de individuos con codificación binaria.
-3.  Decodificación de los individuos binarios a sus valores reales (fenotipo).
-4.  Evaluación de cada individuo en una función objetivo específica.
-5.  Identificación del individuo con la mejor aptitud (en este caso, minimización).
-
-## ⚙️ Conceptos Implementados
-
-Este programa aplica las fórmulas y métodos fundamentales de la codificación de AG:
-
-### 1. Cálculo de Longitud de Bits (L)
-Se utiliza la fórmula de clase para determinar el número de bits (`L`) requerido para representar cada variable (`x`, `y`) según su rango y la precisión deseada:
-
-```
-L = int[log2((ls - li) * 10^precisión) + 0.9]
-```
-Donde:
-* `ls`: Límite superior de la variable.
-* `li`: Límite inferior de la variable.
-* `precisión`: Número de decimales requeridos.
-
-### 2. Decodificación Binario a Real
-Para convertir el segmento binario de un individuo (`x_entero`) a su valor real (`x_real`), se aplica la fórmula de mapeo lineal:
-
-```
-x_real = li + [x_entero × (ls - li)] / (2^L - 1)
-```
+1.  **Cálculo de Longitud de Bits:** Determina cuántos bits se necesitan para representar cada variable (cromosoma) según su rango y la precisión deseada.
+2.  **Generación de Población:** Crea una población de individuos (`N`) con codificación binaria aleatoria.
+3.  **Decodificación:** Convierte los individuos binarios (genotipo) a sus valores reales (fenotipo).
+4.  **Evaluación:** Calcula la aptitud de cada individuo en la función objetivo.
+5.  **Selección:** Identifica al mejor individuo de la población (en este caso, buscando la minimización).
 
 ## 📈 Función Objetivo
 
@@ -45,6 +27,25 @@ El objetivo del algoritmo es **minimizar** la siguiente función:
 * **y** ∈ `[-4, 8]`
 * **Precisión:** `4` decimales
 
+## ⚙️ Conceptos Clave Implementados
+
+Este programa aplica las fórmulas y métodos fundamentales de la codificación de AG vistas en clase:
+
+### 1. Cálculo de Longitud de Bits (L)
+Se utiliza la fórmula de clase para determinar el número de bits (`L`) requerido para cada variable:
+
+`L = int[log2((ls - li) * 10^precisión) + 0.9]`
+
+Donde:
+* `ls`: Límite superior de la variable.
+* `li`: Límite inferior de la variable.
+* `precisión`: Número de decimales requeridos.
+
+### 2. Decodificación Binario a Real
+Para convertir el segmento binario de un individuo (`valor_entero`) a su valor real (`x_real`), se aplica la fórmula de mapeo lineal:
+
+`x_real = li + [valor_entero × (ls - li)] / (2^L - 1)`
+
 ## 🚀 Cómo Ejecutar
 
 Este script no requiere bibliotecas externas, solo Python 3.
@@ -56,7 +57,7 @@ Este script no requiere bibliotecas externas, solo Python 3.
     ```
     *(Reemplaza `tu_script.py` con el nombre de tu archivo)*
 
-3.  (Opcional) Puedes cambiar el tamaño de la población modificando la variable `tam_poblacion` dentro del script:
+3.  (Opcional) Puedes cambiar el tamaño de la población modificando la variable `tam_poblacion` dentro de la función `main()`:
     ```python
     # Programa principal
     def main():
@@ -107,4 +108,4 @@ Peor aptitud (máximo): 15.6789
 ## 📋 Dependencias
 
 * **Python 3.x**
-* No se requieren bibliotecas externas (solo `random` y `math` que están incluidas en Python).
+* No se requieren bibliotecas externas. Solo se utilizan los módulos `random` y `math` de la biblioteca estándar.
