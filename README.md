@@ -1,7 +1,6 @@
 # Algoritmo Genético - Tarea 1: Generación y Evaluación de Población
 
 **Autor:** Escamilla Lazcano Saúl
-**Grupo:** 5BV1
 
 [![Python](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
 [![Libraries](https://img.shields.io/badge/Librerías-Stdlib%20(math,%20random)-green.svg)](https://docs.python.org/3/)
